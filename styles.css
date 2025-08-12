@@ -1,0 +1,45 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#library {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+  gap: 15px;
+}
+
+.pdf-item {
+  border: 1px solid #ccc;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  background: #f9f9f9;
+}
+
+.pdf-item:hover {
+  background: #eaeaea;
+}
+
+#pdf-viewer {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+#close-viewer {
+  align-self: flex-end;
+  margin-bottom: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+}

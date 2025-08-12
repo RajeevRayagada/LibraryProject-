@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rajeev's Library - The Chamber of Secrets</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    #bookList {
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background: white;
+    }
+    #bookList ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    #bookList li {
+      margin: 5px 0;
+    }
+    #bookList a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+    #bookList a:hover {
+      text-decoration: underline;
+      color: #007acc;
+    }
+    #pdfViewer {
+      width: 100%;
+      height: 600px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Rajeev's Library - The Chamber of Secrets</h1>
+  <div id="bookList">
+    <ul id="booksUl"></ul>
+  </div>
+  <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+
+  <script>
+    const books = [
+      { title: "100 Million Offers   How To Make Offers So Good People Feel Stupid Saying No   Alex Hormozy", file: "pdfs/100 Million Offers - How to make offers so good people feel stupid saying No - Alex Hormozy.pdf" },
+      { title: "101 Questions You Need To Ask In Your Twenties (And Lets Be Honest, Your Thirties Too) By Paul Angone", file: "pdfs/101 Questions You Need to Ask in Your Twenties (And Lets Be Honest, Your Thirties Too) by Paul Angone.pdf" },
+      { title: "12 Rules For Life   An Antidote To Chaos   Jordan B Peterson", file: "pdfs/12 Rules for Life - An Antidote to Chaos - Jordan B Peterson.pdf" },
+      { title: "50 Self Help Classics 50 Inspirational Books To Transform Your Life From Timeless Sages To Contemporary Gurus", file: "pdfs/50 Self-Help Classics-50 Inspirational Books to Transform Your Life from Timeless Sages to Contemporary Gurus.pdf" },
+      { title: "8 Rules Of Love By Jay Shetty Pdfarchive.In ", file: "pdfs/8-Rules-of-Love-by-Jay-Shetty-pdfarchive.in_.pdf" },
+      { title: "A New Earth   Awakening To Your Lifes Purpose    Eckhart Tolle", file: "pdfs/A New Earth - Awakening to Your Lifes Purpose -  Eckhart Tolle.pdf" },
+      { title: "Anything You Want    40 Lessons For A New Kind Of Entrepreneur   Derek Sivers", file: "pdfs/Anything You Want -  40 Lessons for a New Kind of Entrepreneur - Derek Sivers.pdf" },
+      { title: "As A Man Thinketh   James Allen", file: "pdfs/As a Man Thinketh - James Allen.pdf" },
+      { title: "Atomic Habits   James Clear", file: "pdfs/Atomic Habits - James Clear.pdf" },
+      { title: "Attitude Is Everything  Jeff Keller", file: "pdfs/Attitude is Everything -Jeff Keller.pdf" },  
+      { title: "Austin Kleon   Steal Like An Artist", file: "pdfs/Austin Kleon - Steal Like an Artist.pdf" },  
+      { title: "Awaken The Giant Within   Tony Robbins", file: "pdfs/Awaken the Giant Within - Tony Robbins.pdf" },
+      { title: "Be Honest   You'Re Not That Into Him Either   Ian Kerner", file: "pdfs/Be Honest - You're Not That Into Him Either - Ian Kerner.pdf" },
+      { title: "Big Magic Creative Living Beyond Fear   Elizabeth Gilbert", file: "pdfs/Big Magic Creative Living Beyond Fear - Elizabeth Gilbert.pdf" },
+      { title: "Blink   The Power Of Thinking Without Thinking   Malcolm Gladwell", file: "pdfs/Blink - The Power of Thinking Without Thinking - Malcolm Gladwell.pdf" },
+      { title: "Boundaries   When To Say Yes, How To Say No To Take Control Of Your Life   Henry Cloud", file: "pdfs/Boundaries - When to Say Yes, How to Say No to Take Control of Your Life - Henry Cloud.pdf" },       
+      { title: "Can'T Hurt Me   Master Your Mind And Defy The Odds   David Goggins", file: "pdfs/Can't Hurt Me - Master Your Mind and Defy the Odds - David Goggins.pdf" },
+      { title: "Chimp Paradox   How Our Impulses And Emotions Can Determine Success And Happiness And How We Can Control Them   Steve Peters", file: "pdfs/Chimp Paradox - How Our Impulses and Emotions Can Determine Success and Happiness and How We Can Control Them - Steve Peters.pdf" },
+      { title: "Choose Yourself   Be Happy, Make Millions, Live The Dream By James Altucher", file: "pdfs/Choose Yourself - Be Happy, Make Millions, Live the Dream by James Altucher.pdf" },
+      { title: "Crush It! Why NOW Is The Time To Cash In On Your Passion   Gary Vaynerchuk", file: "pdfs/Crush It! Why NOW Is the Time to Cash In on Your Passion - Gary Vaynerchuk.pdf" },
+      { title: "Daring Greatly   Brene Brown", file: "pdfs/Daring Greatly - Brene Brown.pdf" },
+      { title: "Declutter Your Mind  How To Stop Worrying, Relieve Anxiety, And Eliminate Negative Thinking   S.J. Scott And Barrie Davenport", file: "pdfs/Declutter Your Mind- How to Stop Worrying, Relieve Anxiety, and Eliminate Negative Thinking - S.J. Scott and Barrie Davenport.pdf" },
+      { title: "Deep Work Rules For Focused Success In A Distracted World By Cal Newport", file: "pdfs/Deep Work Rules for Focused Success in a Distracted World by Cal Newport.pdf" },
+      { title: "Eat That Frog 21 Great Ways To Stop Procrastinating And Get More Done In Less Time   Brian Tracy", file: "pdfs/Eat That Frog 21 Great Ways to Stop Procrastinating and Get More Done in Less Time - Brian Tracy.pdf" },
+      { title: "Ego Is The Enemy   Ryan Holiday", file: "pdfs/Ego Is The Enemy - Ryan Holiday.pdf" },
+      { title: "Essentialism   The Disciplined Pursuit Of Less   Greg McKeown", file: "pdfs/Essentialism - The Disciplined Pursuit of Less - Greg McKeown.pdf" },
+      { title: "Everything Is F Cked  A Book About Hope   Mark Manson", file: "pdfs/Everything Is F_cked  A Book About Hope - Mark Manson.pdf" },
+      { title: "Factfulness   Ten Reasons We’Re Wrong About The World And Why Things Are Better Than You Think By Hans Rosling", file: "pdfs/Factfulness - Ten Reasons We’re Wrong About the World and Why Things Are Better Than You Think by Hans Rosling.pdf" },
+      { title: "Failing Forward  Turning Mistakes Into Stepping Stones For Success   John C. Maxwell", file: "pdfs/Failing Forward_ Turning Mistakes into Stepping Stones for Success - John C. Maxwell.pdf" },
+      { title: "Feeling Good   The New Mood Therapy   David D. Burns", file: "pdfs/Feeling Good - The New Mood Therapy - David D. Burns.pdf" },
+      { title: "Flow   The Psychology Of Optimal Experience   Mihaly Csikszentmihalyi", file: "pdfs/Flow - The Psychology of Optimal Experience - Mihaly Csikszentmihalyi.pdf" },
+      { title: "Four Thousand Weeks Time Management For Mortals", file: "pdfs/Four Thousand Weeks Time Management for Mortals.pdf" },
+      { title: "Games People Play The Psychology Of Human Relationships   Eric Berne", file: "pdfs/Games People Play The Psychology of Human Relationships - Eric Berne.pdf" },
+      { title: "Getting Things Done   David Allen", file: "pdfs/Getting Things Done - David Allen.pdf" },      
+      { title: "Give And Take   Adam Grant", file: "pdfs/Give and take - Adam Grant.pdf" },
+      { title: "Habit Stacking   127 Small Changes To Improve Your Health, Wealth, And Happiness   Steve Scott", file: "pdfs/Habit Stacking - 127 Small Changes to Improve Your Health, Wealth, and Happiness - Steve Scott.pdf" },
+      { title: "Hope And Help For Your Nerves By Claire Weekes", file: "pdfs/Hope and Help for Your Nerves by Claire Weekes.pdf" },
+      { title: "How I Raised Myself From Failure To Success   Frank Bettger", file: "pdfs/How I Raised Myself from Failure to Success - Frank Bettger.pdf" },
+      { title: "How Successful People Think   Change Your Thinking, Change Your Life   John C. Maxwell", file: "pdfs/How Successful People Think - Change Your Thinking, Change Your Life - John C. Maxwell.pdf" },       
+      { title: "How To Be A Productivity Ninja   Worry Less, Achieve More And Love What You Do Graham Allcott", file: "pdfs/How to be a Productivity Ninja - Worry Less, Achieve More and Love What You Do Graham Allcott.pdf" },
+      { title: "How To Develop Self Confidence And Influence People By Public Speaking   Dale Carnegie", file: "pdfs/How to Develop Self-Confidence And Influence People By Public Speaking - Dale Carnegie.pdf" },       
+      { title: "How To Stop Worrying And Start Living   Dale Carnegie", file: "pdfs/How To Stop Worrying And Start Living - Dale Carnegie.pdf" },
+      { title: "How To Talk To Anyone By Leil Lowndes", file: "pdfs/How to Talk to Anyone by Leil Lowndes.pdf" },
+      { title: "How To Win Every Argument   Madissen Piere", file: "pdfs/How to Win Every Argument - Madissen Piere.pdf" },
+      { title: "How To Win Friends And Influence People   Dale Carnegie", file: "pdfs/How To Win Friends and Influence People - Dale Carnegie.pdf" },
+      { title: "How Will You Measure Your Life By Clayton M. Christensen, James Allworth, Karen Dillon", file: "pdfs/How Will You Measure Your Life by Clayton M. Christensen, James Allworth, Karen Dillon.pdf" },       
+      { title: "I Will Teach You To Be Rich By Ramit Sethi", file: "pdfs/I Will Teach You To Be Rich by Ramit Sethi.pdf" },
+      { title: "Ikigai   The Japanese Secret To A Long And Happy Life", file: "pdfs/Ikigai - The Japanese secret to a long and happy life.pdf" },
+      { title: "Influence  The Psychology Of Persuasion   Robert B. Cialdini", file: "pdfs/Influence  The Psychology of Persuasion - Robert B. Cialdini.pdf" },
+      { title: "Jab, Jab, Jab, Right Hook   How To Tell Your Story In A Noisy Social World   Gary Vaynerchuk", file: "pdfs/Jab, Jab, Jab, Right Hook - How to Tell Your Story in a Noisy Social World - Gary Vaynerchuk.pdf" },
+      { title: "Life’S Amazing Secrets   How To Find Balance And Purpose In Your Life   Gaur Gopal Das", file: "pdfs/Life’s Amazing Secrets - How to Find Balance and Purpose in Your Life - Gaur Gopal Das.pdf" },       
+      { title: "Lilitless By Jim Kwik", file: "pdfs/Lilitless by Jim Kwik.pdf" },
+      { title: "Linchpin   Are You Indispensable   Seth Godin", file: "pdfs/Linchpin - Are You Indispensable - Seth Godin.pdf" },
+      { title: "Make Your Bed  Little Things That Can Change Your Life And Maybe The World   Admiral William H. McRaven", file: "pdfs/Make Your Bed_ Little Things That Can Change Your Life And Maybe The World - Admiral William H. McRaven.pdf" },
+      { title: "Man'S Search For Meaning   Viktor E Frankl", file: "pdfs/Man's Search For Meaning - Viktor E Frankl.pdf" },
+      { title: "Mindset   Changing The Way You Think To Fulfil Your Potential   Carol S Dweck", file: "pdfs/Mindset - Changing The Way You think To Fulfil Your Potential - Carol S Dweck.pdf" },
+      { title: "Mindset   The New Psychology Of Success    Carol S Dweck", file: "pdfs/Mindset - The New Psychology of Success -  Carol S Dweck.pdf" },
+      { title: "Miracle Morning Millionaires   What The Wealthy Do Before 8 AM That Will Make You Rich   Hal Elrod", file: "pdfs/Miracle Morning Millionaires - What the Wealthy Do Before 8 AM That Will Make You Rich - Hal Elrod.pdf" },
+      { title: "Miracle Morning Millionaires   What The Wealthy Do Before 8AM That Will Make You Rich    Hal Elrod", file: "pdfs/Miracle Morning Millionaires - What the Wealthy Do Before 8AM That Will Make You Rich -  Hal Elrod.pdf" },
+      { title: "Never Split The Difference Negotiating As Your Life Depended On It By Chris Voss", file: "pdfs/Never Split the Difference Negotiating as Your Life Depended on It by Chris Voss.pdf" },
+      { title: "No Death, No Fear By Thich Nhat Hanh", file: "pdfs/No Death, No Fear by Thich Nhat Hanh.pdf" },
+      { title: "Outliers   The Story Of Success By Malcolm Gladwell", file: "pdfs/Outliers - The Story of Success by Malcolm Gladwell.pdf" },
+      { title: "Outwitting The Devil   Napoleon Hill", file: "pdfs/Outwitting the Devil - Napoleon Hill.pdf" },
+      { title: "Psycho Cybernetics", file: "pdfs/Psycho-Cybernetics.pdf" },
+      { title: "Quiet   The Power Of Introverts In A World That Can'T Stop Talking   Cain Susan", file: "pdfs/Quiet - The Power of Introverts in a World That Can't Stop Talking - Cain Susan.pdf" },
+      { title: "Rich Dad Poor Dad   Robert Kiyosaki", file: "pdfs/Rich Dad Poor Dad - Robert Kiyosaki.pdf" },  
+      { title: "Rich Dad'S Guide To Investing   Robert T. Kiyosaki, Sharon L. Lechter", file: "pdfs/Rich Dad's Guide to Investing - Robert T. Kiyosaki, Sharon L. Lechter.pdf" },
+      { title: "Rising Strong   Brene Brown", file: "pdfs/Rising Strong - Brene Brown.pdf" },
+      { title: "Sapiens A Brief History Of Humankind By Yuval Noah Harari", file: "pdfs/Sapiens A Brief History of Humankind by Yuval Noah Harari.pdf" },
+      { title: "See You At The Top   Zig Ziglar", file: "pdfs/See You at the Top - Zig Ziglar.pdf" },
+      { title: "SELL LIKE CRAZY How To Get As Many Clients, Customers And Sales As You Can Possibly Handle   Sabri Suby", file: "pdfs/SELL LIKE CRAZY How to Get As Many Clients, Customers and Sales As You Can Possibly Handle - Sabri Suby.pdf" },
+      { title: "She Comes First   The Thinking Man'S Guide To Pleasuring A Woman By Ian Kerner", file: "pdfs/She comes first - the thinking man's guide to pleasuring a woman by Ian Kerner.pdf" },
+      { title: "She Comes First   The Thinking Man'S Guide To Pleasuring A Woman By Ian Kerner1", file: "pdfs/She comes first - the thinking man's guide to pleasuring a woman by Ian Kerner1.pdf" },
+      { title: "Show Your Work!   10 Ways To Share Your Creativity And Get Discovered   Austin Kleon", file: "pdfs/Show Your Work! - 10 Ways to Share Your Creativity and Get Discovered - Austin Kleon.pdf" },
+      { title: "Smart Thinking Skills For Critical Understanding And Writing   Matthew Allen", file: "pdfs/Smart Thinking Skills for Critical Understanding and Writing - Matthew Allen.pdf" },
+      { title: "Start With Why How Great Leaders Inspire Everyone To Take Action By Simon Sinek", file: "pdfs/Start With Why How Great Leaders Inspire Everyone to Take Action by Simon Sinek.pdf" },
+      { title: "Steal Like An Artist   10 Things Nobody Told You About Being Creative   Austin Kleon", file: "pdfs/Steal Like an Artist - 10 Things Nobody Told You About Being Creative - Austin Kleon.pdf" },
+      { title: "Stillness Is The Key   Ryan Holiday", file: "pdfs/Stillness is the Key - Ryan Holiday.pdf" },
+      { title: "Strategic Selling   Robert B Miller, Stephen E Heiman", file: "pdfs/Strategic Selling - Robert B Miller, Stephen E Heiman.pdf" },
+      { title: "Stop Saying You're Fine   Discover A More Powerful You   Mel Robbins", file: "pdfs/Stop Saying You're Fine - Discover a More Powerful You - Mel Robbins.pdf" },
+      { title: "Stop Thinking Start Living   Gary John Bishop", file: "pdfs/Stop Thinking Start Living - Gary John Bishop.pdf" },
+      { title: "Subtle Art Of Not Giving A F_ck Mark Manson", file: "pdfs/Subtle Art Of Not Giving A F_ck - Mark Manson.pdf" },
+      { title: "Switch   How To Change Things When Change Is Hard   Chip Heath", file: "pdfs/Switch - How to Change Things When Change Is Hard - Chip Heath.pdf" },
+      { title: "Take The Stairs   7 Steps To Achieving True Success   Rory Vaden", file: "pdfs/Take the Stairs - 7 Steps to Achieving True Success - Rory Vaden.pdf" },
+      { title: "Talking To My Daughter   A Brief History Of Capitalism By Yanis Varoufakis", file: "pdfs/Talking to My Daughter - A Brief History of Capitalism by Yanis Varoufakis.pdf" },
+      { title: "Talking To Strangers   What We Should Know About The People We Don'T Know   Malcolm Gladwell", file: "pdfs/Talking to Strangers - What We Should Know About the People We Don't Know - Malcolm Gladwell.pdf" },
+      { title: "Teach Yourself To Think   Edward De Bono", file: "pdfs/Teach Yourself To Think - Edward De Bono.pdf" },
+      { title: "The Art Of Thinking Clearly   Rolf Dobelli", file: "pdfs/The Art of Thinking Clearly - Rolf Dobelli.pdf" },
+      { title: "The Book Of Joy   Dalai Lama, Desmond Tutu", file: "pdfs/The Book of Joy - Dalai Lama, Desmond Tutu.pdf" },
+      { title: "The Courage To Be Disliked   Ichiro Kishimi, Fumitake Koga", file: "pdfs/The Courage To Be Disliked - Ichiro Kishimi, Fumitake Koga.pdf" },
+      { title: "The Design Of Everyday Things   Don Norman", file: "pdfs/The Design Of Everyday Things - Don Norman.pdf" },
+      { title: "The Dip   A Little Book That Teaches You When To Quit (And When To Stick)   Seth Godin", file: "pdfs/The Dip - A Little Book That Teaches You When To Quit (And When To Stick) - Seth Godin.pdf" },
+      { title: "The Four Agreements   A Practical Guide To Personal Freedom   Don Miguel Ruiz", file: "pdfs/The Four Agreements - A Practical Guide To Personal Freedom - Don Miguel Ruiz.pdf" },
+      { title: "The Four Hour Workweek   Escape 9-5, Live Anywhere And Join The New Rich   Tim Ferriss", file: "pdfs/The Four Hour Workweek - Escape 9-5, Live Anywhere And Join The New Rich - Tim Ferriss.pdf" },
+      { title: "The Go Giver   A Little Story About A Powerful Business Idea   Bob Burg And John David Mann", file: "pdfs/The Go Giver - A Little Story About A Powerful Business Idea - Bob Burg and John David Mann.pdf" },
+      { title: "The Happiness Advantage   The Seven Principles Of Positive Psychology That Fuel Success And Performance At Work   Shawn Achor", file: "pdfs/The Happiness Advantage - The Seven Principles of Positive Psychology That Fuel Success and Performance at Work - Shawn Achor.pdf" },
+      { title: "The Happiness Project   Gretchen Rubin", file: "pdfs/The Happiness Project - Gretchen Rubin.pdf" },
+      { title: "The Lean Startup   Eric Ries", file: "pdfs/The Lean Startup - Eric Ries.pdf" },
+      { title: "The Life-Changing Magic Of Tidying Up   Marie Kondo", file: "pdfs/The Life-Changing Magic of Tidying Up - Marie Kondo.pdf" },
+      { title: "The Magic Of Thinking Big   David J Schwartz", file: "pdfs/The Magic of Thinking Big - David J Schwartz.pdf" },
+      { title: "The Obstacle Is The Way   Ryan Holiday", file: "pdfs/The Obstacle is the Way - Ryan Holiday.pdf" },
+      { title: "The ONE Thing   The Surprisingly Simple Truth Behind Extraordinary Results   Gary Keller", file: "pdfs/The ONE Thing - The Surprisingly Simple Truth Behind Extraordinary Results - Gary Keller.pdf" },
+      { title: "The Power Of Habit   Charles Duhigg", file: "pdfs/The Power of Habit - Charles Duhigg.pdf" },
+      { title: "The Power Of Now   A Guide To Spiritual Enlightenment   Eckhart Tolle", file: "pdfs/The Power of Now - A Guide to Spiritual Enlightenment - Eckhart Tolle.pdf" },
+      { title: "The Power Of Positive Thinking   Norman Vincent Peale", file: "pdfs/The Power of Positive Thinking - Norman Vincent Peale.pdf" },
+      { title: "The Power Of Vulnerability   Brené Brown", file: "pdfs/The Power of Vulnerability - Brené Brown.pdf" },
+      { title: "The Psychology Of Money   Morgan Housel", file: "pdfs/The Psychology of Money - Morgan Housel.pdf" },
+      { title: "The Subtle Art Of Not Giving A F_ck   Mark Manson", file: "pdfs/The Subtle Art of Not Giving a F_ck - Mark Manson.pdf" },
+      { title: "The Talent Code   Daniel Coyle", file: "pdfs/The Talent Code - Daniel Coyle.pdf" },
+      { title: "The War Of Art   Steven Pressfield", file: "pdfs/The War of Art - Steven Pressfield.pdf" },
+      { title: "Think And Grow Rich   Napoleon Hill", file: "pdfs/Think and Grow Rich - Napoleon Hill.pdf" },
+      { title: "Thinking, Fast And Slow   Daniel Kahneman", file: "pdfs/Thinking, Fast and Slow - Daniel Kahneman.pdf" },
+      { title: "This Is Marketing   Seth Godin", file: "pdfs/This Is Marketing - Seth Godin.pdf" },
+      { title: "To Sell Is Human   Daniel H. Pink", file: "pdfs/To Sell is Human - Daniel H. Pink.pdf" },
+      { title: "Traction   How Any Startup Can Achieve Explosive Customer Growth   Gabriel Weinberg", file: "pdfs/Traction - How Any Startup Can Achieve Explosive Customer Growth - Gabriel Weinberg.pdf" },
+      { title: "Unfu*k Yourself   Get Out Of Your Head And Into Your Life   Gary John Bishop", file: "pdfs/Unfu*k Yourself - Get Out Of Your Head And Into Your Life - Gary John Bishop.pdf" },
+      { title: "What I Wish I Knew When I Was 20   Tina Seelig", file: "pdfs/What I Wish I Knew When I Was 20 - Tina Seelig.pdf" },
+      { title: "You Are A Badass   How To Stop Doubting Your Greatness And Start Living An Awesome Life   Jen Sincero", file: "pdfs/You Are A Badass - How To Stop Doubting Your Greatness And Start Living An Awesome Life - Jen Sincero.pdf" },
+      { title: "You Are A Badass At Making Money   Jen Sincero", file: "pdfs/You Are A Badass At Making Money - Jen Sincero.pdf" },
+      { title: "Your Best Year Ever   A 5-Step Plan For Achieving Your Most Important Goals   Michael Hyatt", file: "pdfs/Your Best Year Ever - A 5-Step Plan For Achieving Your Most Important Goals - Michael Hyatt.pdf" }
+      // Add all remaining entries here exactly like this
+    ];
+
+    const ul = document.getElementById('booksUl');
+    const iframe = document.getElementById('pdfViewer');
+
+    books.forEach(book => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = book.title;
+      a.onclick = (e) => {
+        e.preventDefault();
+        iframe.src = book.file;
+      };
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  </script>
+</body>
+</html>
